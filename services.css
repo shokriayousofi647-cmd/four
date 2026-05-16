@@ -1,0 +1,412 @@
+    :root {
+            --gradient-start: #000000;
+            --gradient-blue: #1a237e;
+            --gradient-purple-dark: #4a148c;
+            --gradient-purple-light: #7b1fa2;
+            --gradient-end: #1a237e;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 80px;
+        }
+        
+        
+        .navbar-gradient {
+            background: linear-gradient(135deg, 
+                var(--gradient-start) 0%, 
+                var(--gradient-blue) 25%, 
+                var(--gradient-purple-dark) 50%, 
+                var(--gradient-purple-light) 75%, 
+                var(--gradient-end) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 12px 0;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phoenix-logo {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #ff9800;
+            filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.7));
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+/* استایل‌های مخصوص صفحه خدمات */
+
+/* هدر خدمات */
+.page-header.bg-warning {
+ background: linear-gradient(135deg,#e296eb,#b106b7, #220dab) !important;
+}
+
+/* کارت خدمات */
+.services-main {
+ background: linear-gradient(135deg, #fffdfd, #ffffff);
+}
+
+.service-card {
+ border: none;
+ border-radius: 20px;
+ transition: all 0.4s ease;
+ background: linear-gradient(90deg, #e8daea,#ce69fdac);
+ position: relative;
+ overflow: hidden;
+}
+
+.service-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ right: 0;
+ width: 100%;
+ height: 4px;
+ background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+ transform: scaleX(0);
+ transition: transform 0.4s ease;
+}
+
+.service-card:hover::before {
+ transform: scaleX(1);
+}
+
+.service-card:hover {
+ transform: translateY(-15px);
+ box-shadow: 0 25px 60px rgba(133, 94, 201, 0.761) !important;
+}
+
+.service-icon {
+ text-align: center;
+}
+
+.service-icon i {
+ background: linear-gradient(135deg, currentColor, transparent);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+}
+
+.service-features li {
+ padding: 8px 0;
+ border-bottom: 1px solid #f2f2f5;
+ transition: all 0.3s ease;
+}
+
+.service-features li:hover {
+ background: #ad50ff;
+ padding-right: 10px;
+ border-radius: 5px;
+}
+
+.service-features li:last-child {
+ border-bottom: none;
+}
+
+/* فرآیند کار */
+.process-section {
+ position: relative;
+}
+
+.process-section::before {
+ content: '';
+ position: absolute;
+ top: 50%;
+ left: 10%;
+ right: 10%;
+ height: 3px;
+ background: linear-gradient(45deg, transparent, var(--secondary-color), transparent);
+ transform: translateY(-50%);
+ z-index: 1;
+}
+
+.process-item {
+ position: relative;
+ z-index: 2;
+}
+
+.process-step {
+ padding: 30px 20px;
+ transition: all 0.3s ease;
+}
+
+.process-step:hover {
+ transform: translateY(-10px);
+}
+
+.step-number {
+ width: 40px;
+ height: 40px;
+ background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+ color: white;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: bold;
+ margin: 0 auto 15px;
+ position: relative;
+ z-index: 3;
+}
+
+.process-step i {
+ background: linear-gradient(135deg, currentColor, transparent);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+}
+
+.process-step h4 {
+ color: var(--text-color);
+ margin-bottom: 10px;
+ font-weight: 600;
+}
+
+.process-step p {
+ color: #666;
+ font-size: 0.9rem;
+}
+
+/* CTA Section */
+.bg-gradient-custom {
+ background: linear-gradient(135deg, var(--primary-color), #6B0000) !important;
+ position: relative;
+ overflow: hidden;
+}
+
+.bg-gradient-custom::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: url('../assets/images/saffron-pattern.png') repeat;
+ opacity: 0.1;
+}
+
+.cta-section .btn-light {
+ border-radius: 25px;
+ font-weight: 600;
+ transition: all 0.3s ease;
+ border: 2px solid transparent;
+}
+
+.cta-section .btn-light:hover {
+ transform: translateY(-3px);
+ box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+ border-color: var(--secondary-color);
+}
+
+/* دکمه‌های سرویس */
+.service-cta .btn {
+ border-radius: 20px;
+ font-weight: 600;
+ padding: 10px 25px;
+ transition: all 0.3s ease;
+ border-width: 2px;
+}
+
+.service-cta .btn:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+ .process-section::before {
+ display: none;
+ }
+ 
+ .process-item {
+ margin-bottom: 30px;
+ }
+ 
+ .service-card {
+ margin-bottom: 20px;
+ }
+ 
+ .cta-section .btn-lg {
+ width: 100%;
+ margin-top: 20px;
+ }
+}
+
+@media (max-width: 576px) {
+ .service-icon i {
+ font-size: 3rem;
+ }
+ 
+ .process-step {
+ padding: 20px 10px;
+ }
+}
+
+/* انیمیشن‌های ویژه */
+@keyframes pulse {
+ 0% { transform: scale(1); }
+ 50% { transform: scale(1.05); }
+ 100% { transform: scale(1); }
+}
+
+.service-card:hover .service-icon i {
+ animation: pulse 1s ease-in-out;
+}
+
+/* افکت‌های متن */
+.service-features li {
+ position: relative;
+ padding-right: 15px;
+}
+
+.service-features li::before {
+ content: '';
+ position: absolute;
+ right: 0;
+ top: 50%;
+ transform: translateY(-50%);
+ width: 6px;
+ height: 6px;
+ background: var(--success-color);
+ border-radius: 50%;
+ opacity: 0;
+ transition: opacity 0.3s ease;
+}
+
+.service-features li:hover::before {
+ opacity: 1;
+}
+.bg-info{
+     background: linear-gradient(90deg, #e8daea,#ce69fdac); 
+}
+.last-go{
+      background: linear-gradient(90deg, #e8daea,#a448cfac); 
+}
+
+
+  /* root-2 */
+            :root {
+            --black: #0a0a0a;
+            --dark-purple: #1a0a2e;
+            --purple: #5a189a;
+            --light-purple: #9d4edd;
+            --blue: #4361ee;
+            --light-blue: #4895ef;
+            --white: #f8f9fa;
+        }
+
+
+
+        /* footer */
+   footer {
+            background-color: #0a0a0a;
+            padding: 50px 0 20px;
+            border-top: 1px solid #2a1b3d;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #8a2be2;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a1b3d;
+            color: #808080;
+            font-size: 14px;
+        }
+
+        .btn-light{
+            background-color: #4a148c;
+            color: #f8f9fa;
+        }
+        .btn-light:hover{
+            background-color: #8a2be2;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    

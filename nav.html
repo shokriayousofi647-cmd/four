@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix - Navigation Bar</title>
+    <link href="bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.js"></script>
+    <style>
+        :root {
+            --gradient-start: #000000;
+            --gradient-blue: #1a237e;
+            --gradient-purple-dark: #4a148c;
+            --gradient-purple-light: #7b1fa2;
+            --gradient-end: #1a237e;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 80px;
+        }
+        
+        .navbar-gradient {
+            background: linear-gradient(135deg, 
+                var(--gradient-start) 0%, 
+                var(--gradient-blue) 25%, 
+                var(--gradient-purple-dark) 50%, 
+                var(--gradient-purple-light) 75%, 
+                var(--gradient-end) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 12px 0;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phoenix-logo {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #ff9800;
+            filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.7));
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section:nth-child(even) {
+            background-color: #e9ecef;
+        }
+        
+        .section-title {
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-purple-light), var(--gradient-blue));
+            border-radius: 2px;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--gradient-purple-light), var(--gradient-blue));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+        
+        @media (max-width: 991.98px) {
+            .navbar-nav {
+                padding: 20px 0;
+            }
+            
+            .navbar-nav .nav-link {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-gradient fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-fire phoenix-logo"></i>
+                Phoenix
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#single-portfolio">Single Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#single-blog">Single Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Welcome to <span class="text-primary">Phoenix</span></h1>
+                    <p class="lead mb-4">We are a creative agency focused on delivering exceptional digital experiences. Our team of experts is dedicated to bringing your vision to life with innovative solutions.</p>
+                    <a href="#about" class="btn btn-primary btn-lg">Learn More</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded shadow" alt="Creative Agency">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h3 class="mb-3">Our Story</h3>
+                    <p class="mb-4">Founded in 2015, Phoenix has grown from a small startup to a leading digital agency. Our name reflects our ability to help businesses rise from challenges stronger than before.</p>
+                    <p>We believe in the power of collaboration, innovation, and continuous learning. Our diverse team brings together expertise from various fields to create comprehensive solutions for our clients.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-3">Our Values</h3>
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-lightbulb text-primary fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Innovation</h5>
+                            <p>We constantly explore new technologies and approaches to stay ahead of industry trends.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-heart text-primary fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Passion</h5>
+                            <p>We are deeply passionate about creating exceptional experiences for our clients and their customers.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-shield-check text-primary fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Integrity</h5>
+                            <p>We maintain the highest ethical standards in all our business dealings and relationships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-palette text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">UI/UX Design</h4>
+                            <p class="card-text">We create intuitive and beautiful user interfaces that enhance user experience and drive engagement.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-code-slash text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">Web Development</h4>
+                            <p class="card-text">Our developers build responsive, fast, and secure websites using the latest technologies.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-phone text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">App Development</h4>
+                            <p class="card-text">We develop native and cross-platform mobile applications for iOS and Android devices.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-graph-up text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">Digital Marketing</h4>
+                            <p class="card-text">Our marketing strategies help businesses grow their online presence and reach target audiences.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-search text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">SEO Optimization</h4>
+                            <p class="card-text">We improve website visibility on search engines to drive organic traffic and increase conversions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-bar-chart text-primary fs-1 mb-3"></i>
+                            <h4 class="card-title">Data Analytics</h4>
+                            <p class="card-text">We help businesses make data-driven decisions through comprehensive analytics and reporting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Portfolio</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Project 1">
+                        <div class="card-body">
+                            <h5 class="card-title">E-commerce Platform</h5>
+                            <p class="card-text">A fully responsive e-commerce website with advanced filtering and payment integration.</p>
+                            <a href="#single-portfolio" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Project 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Mobile Banking App</h5>
+                            <p class="card-text">A secure mobile banking application with biometric authentication and budgeting tools.</p>
+                            <a href="#single-portfolio" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Project 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Travel Booking Platform</h5>
+                            <p class="card-text">A comprehensive travel booking platform with real-time availability and dynamic pricing.</p>
+                            <a href="#single-portfolio" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Single Portfolio Section -->
+    <section id="single-portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">Project Details</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded mb-4" alt="Project Details">
+                    <h3 class="mb-3">E-commerce Platform</h3>
+                    <p class="mb-4">This project involved creating a comprehensive e-commerce platform for a fashion retailer. The goal was to provide a seamless shopping experience across all devices while maintaining high performance and security standards.</p>
+                    
+                    <h4 class="mb-3">Key Features</h4>
+                    <ul class="mb-4">
+                        <li>Responsive design optimized for all screen sizes</li>
+                        <li>Advanced product filtering and search functionality</li>
+                        <li>Secure payment gateway integration</li>
+                        <li>User account management and order tracking</li>
+                        <li>Inventory management system</li>
+                        <li>Multi-language and currency support</li>
+                    </ul>
+                    
+                    <h4 class="mb-3">Technologies Used</h4>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge bg-primary">React</span>
+                        <span class="badge bg-primary">Node.js</span>
+                        <span class="badge bg-primary">MongoDB</span>
+                        <span class="badge bg-primary">Stripe API</span>
+                        <span class="badge bg-primary">AWS</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Project Information</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><strong>Client:</strong> Fashion Retail Co.</li>
+                                <li class="mb-2"><strong>Category:</strong> E-commerce</li>
+                                <li class="mb-2"><strong>Duration:</strong> 6 months</li>
+                                <li class="mb-2"><strong>Team Size:</strong> 8 people</li>
+                                <li class="mb-2"><strong>Completion:</strong> January 2023</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Visit Website</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <div class="card-header text-center py-4 bg-light">
+                            <h4 class="card-title mb-0">Starter</h4>
+                            <div class="price mt-3">
+                                <span class="h1">$29</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 5 Projects</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 1GB Storage</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Basic Support</li>
+                                <li class="mb-2"><i class="bi bi-x text-muted me-2"></i> Advanced Analytics</li>
+                                <li class="mb-2"><i class="bi bi-x text-muted me-2"></i> Custom Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-primary w-100">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <div class="card-header text-center py-4 bg-primary text-white">
+                            <h4 class="card-title mb-0">Professional</h4>
+                            <div class="price mt-3">
+                                <span class="h1">$79</span>
+                                <span class="text-white-50">/month</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 20 Projects</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 10GB Storage</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Priority Support</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Advanced Analytics</li>
+                                <li class="mb-2"><i class="bi bi-x text-muted me-2"></i> Custom Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <div class="card-header text-center py-4 bg-dark text-white">
+                            <h4 class="card-title mb-0">Enterprise</h4>
+                            <div class="price mt-3">
+                                <span class="h1">$149</span>
+                                <span class="text-white-50">/month</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Unlimited Projects</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 50GB Storage</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> 24/7 Support</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Advanced Analytics</li>
+                                <li class="mb-2"><i class="bi bi-check text-success me-2"></i> Custom Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-dark w-100">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2 class="section-title">Latest Blog Posts</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog Post 1">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Web Design</span>
+                            <h5 class="card-title">The Future of Responsive Design</h5>
+                            <p class="card-text">Exploring new trends and techniques in creating websites that work seamlessly across all devices.</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="https://i.pravatar.cc/40?img=1" class="rounded-circle me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">John Doe</small><br>
+                                    <small class="text-muted">May 15, 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog Post 2">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Development</span>
+                            <h5 class="card-title">Introduction to React Hooks</h5>
+                            <p class="card-text">A comprehensive guide to understanding and implementing React Hooks in your projects.</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="https://i.pravatar.cc/40?img=2" class="rounded-circle me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">Jane Smith</small><br>
+                                    <small class="text-muted">April 28, 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-hover border-0 shadow-sm h-100">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Blog Post 3">
+                        <div class="card-body">
+                            <span class="badge bg-warning mb-2">Marketing</span>
+                            <h5 class="card-title">SEO Strategies for 2023</h5>
+                            <p class="card-text">Discover the most effective SEO techniques to improve your website's visibility this year.</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">Mike Johnson</small><br>
+                                    <small class="text-muted">March 10, 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Single Blog Section -->
+    <section id="single-blog" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <article>
+                        <header class="mb-4">
+                            <h1 class="fw-bold mb-1">The Future of Responsive Design</h1>
+                            <div class="text-muted mb-3">Posted on May 15, 2023 by John Doe</div>
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded" alt="Blog Post Image">
+                        </header>
+                        
+                        <div class="mb-4">
+                            <p class="fs-5 fst-italic">Responsive design has come a long way since its inception. With new devices and screen sizes emerging constantly, the future of responsive design is more important than ever.</p>
+                            
+                            <p>In the early days of responsive web design, we focused primarily on making websites work on desktops, tablets, and mobile phones. Today, we need to consider a much wider range of devices, from smartwatches to large-scale displays.</p>
+                            
+                            <h3>Emerging Trends</h3>
+                            <p>One of the most exciting developments in responsive design is the increased use of CSS Grid and Flexbox. These layout models provide more control and flexibility than traditional float-based layouts.</p>
+                            
+                            <p>Another trend is the move toward component-based design systems. Instead of designing pages, we're now designing systems of reusable components that can adapt to different contexts and screen sizes.</p>
+                            
+                            <h3>Adaptive Design vs. Responsive Design</h3>
+                            <p>While responsive design uses the same codebase for all devices, adaptive design serves different versions of a website based on the device. Both approaches have their merits, and many projects now use a hybrid approach.</p>
+                            
+                            <h3>Looking Ahead</h3>
+                            <p>As we look to the future, we can expect to see more integration between responsive design and emerging technologies like AI and voice interfaces. The lines between different types of interfaces will continue to blur, requiring even more flexible and adaptive design approaches.</p>
+                        </div>
+                        
+                        <footer class="border-top pt-4">
+                            <h4 class="mb-3">Tags</h4>
+                            <div class="mb-4">
+                                <a href="#" class="badge bg-secondary text-decoration-none me-1">Web Design</a>
+                                <a href="#" class="badge bg-secondary text-decoration-none me-1">Responsive</a>
+                                <a href="#" class="badge bg-secondary text-decoration-none me-1">CSS</a>
+                                <a href="#" class="badge bg-secondary text-decoration-none me-1">UI/UX</a>
+                            </div>
+                            
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/60?img=1" class="rounded-circle me-3" alt="Author">
+                                <div>
+                                    <h5 class="mb-0">John Doe</h5>
+                                    <p class="text-muted mb-0">Senior UI/UX Designer at Phoenix with over 8 years of experience in web design and development.</p>
+                                </div>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">About the Author</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://i.pravatar.cc/60?img=1" class="rounded-circle me-3" alt="Author">
+                                <div>
+                                    <h6 class="mb-0">John Doe</h6>
+                                    <small class="text-muted">Senior UI/UX Designer</small>
+                                </div>
+                            </div>
+                            <p class="card-text">John is a passionate designer with over 8 years of experience creating beautiful and functional user interfaces.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Categories</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="#" class="text-decoration-none">Web Design (12)</a></li>
+                                <li><a href="#" class="text-decoration-none">Development (18)</a></li>
+                                <li><a href="#" class="text-decoration-none">Marketing (7)</a></li>
+                                <li><a href="#" class="text-decoration-none">Business (9)</a></li>
+                                <li><a href="#" class="text-decoration-none">Technology (14)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Posts</h5>
+                            <div class="d-flex mb-3">
+                                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded me-3" alt="Popular Post" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-0"><a href="#" class="text-decoration-none">Introduction to React Hooks</a></h6>
+                                    <small class="text-muted">April 28, 2023</small>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded me-3" alt="Popular Post" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-0"><a href="#" class="text-decoration-none">SEO Strategies for 2023</a></h6>
+                                    <small class="text-muted">March 10, 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Team</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=1" class="team-img" alt="Team Member">
+                        <h4>John Doe</h4>
+                        <p class="text-muted">CEO & Founder</p>
+                        <div class="social-links">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=5" class="team-img" alt="Team Member">
+                        <h4>Jane Smith</h4>
+                        <p class="text-muted">Creative Director</p>
+                        <div class="social-links">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=6" class="team-img" alt="Team Member">
+                        <h4>Mike Johnson</h4>
+                        <p class="text-muted">Lead Developer</p>
+                        <div class="social-links">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=7" class="team-img" alt="Team Member">
+                        <h4>Sarah Williams</h4>
+                        <p class="text-muted">Marketing Manager</p>
+                        <div class="social-links">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Your Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-4">Get in Touch</h5>
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-geo-alt text-primary fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6>Address</h6>
+                                    <p class="text-muted mb-0">123 Business Avenue, Suite 100<br>New York, NY 10001</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-telephone text-primary fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6>Phone</h6>
+                                    <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-envelope text-primary fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6>Email</h6>
+                                    <p class="text-muted mb-0">info@phoenix.com</p>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="bi bi-clock text-primary fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6>Working Hours</h6>
+                                    <p class="text-muted mb-0">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Active navigation link highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

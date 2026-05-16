@@ -1,0 +1,305 @@
+ body{
+   background: linear-gradient(90deg, rgb(29, 5, 0), #120a87, #b106b7, #e296eb);
+ }
+      :root {
+            --gradient-start: #000000;
+            --gradient-blue: #1a237e;
+            --gradient-purple-dark: #4a148c;
+            --gradient-purple-light: #7b1fa2;
+            --gradient-end: #1a237e;
+        }
+          /* root-2 */
+            :root {
+            --black: #0a0a0a;
+            --dark-purple: #1a0a2e;
+            --purple: #5a189a;
+            --light-purple: #9d4edd;
+            --blue: #4361ee;
+            --light-blue: #4895ef;
+            --white: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 80px;
+        }
+        
+        .navbar-gradient {
+            background: linear-gradient(135deg, 
+                var(--gradient-start) 0%, 
+                var(--gradient-blue) 25%, 
+                var(--gradient-purple-dark) 50%, 
+                var(--gradient-purple-light) 75%, 
+                var(--gradient-end) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 12px 0;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phoenix-logo {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #ff9800;
+            filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.7));
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+
+      .borderr{
+    border-bottom: 3px solid  rgb(184, 106, 11);
+    color: rgb(127, 20, 20);
+  }
+.rotate-in-2-bck-cw{
+  -webkit-animation: rotate-in-2-bck-cw 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  animation: rotate-in-2-bck-cw 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+.card{
+      
+      /* width: min(900px, 95%); */
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      /* box-shadow:0 6px 22px rgba(0,0,0,0.06); */
+      border: none;
+    }
+
+    .progress{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:16px 0;
+    }
+
+    .progress-track{
+      flex:1;
+      height:12px;
+      background:#ffffff;
+      border-radius:999px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .progress-fill{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      /* رنگ دلخواه برای خط */
+      background: linear-gradient(90deg, #b70, #b70f06, #870a0a);
+      /* transition را از JS تنظیم می‌کنیم تا هر خط زمان خودش را داشته باشد */
+    }
+
+    .progress-value{
+      width:48px;
+      text-align:right;
+      font-weight:700;
+      color:#333;
+      font-size:13px;
+      flex:0 0 auto;
+    }
+
+    /* استایل توضیح (اختیاری) */
+    h2{ margin:0 0 8px 0; font-size:18px; color:#222; }
+    p.small{ margin:0; color:#ffffff; font-size:13px; }
+
+
+
+        .parand div{
+          box-shadow: 0px 4px 9px 0px gray;
+          height:250px ;
+    }
+    .parand {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+       width: 90%;
+      height: 200px;
+      justify-content: center;
+      align-self: center;
+      margin: auto;
+      margin-top: 100px;
+     margin-bottom: 100px;
+      padding: 10px 10px;
+    }
+    .chal {
+      background: white;
+      padding: 20px;
+       
+      text-align: center;
+     
+    }
+    .chal h1 {
+      font-size: 40px;
+      margin: 0;
+      color: rgb(12, 12, 12);
+      display: inline;
+    }
+    .chal p {
+      margin-top: 8px;
+     
+      color: #000;
+    }
+    button{
+         background-color:rgb(80, 84, 99) ;
+         color:white ;
+         padding:10px 10px;
+         border-radius: 20px;
+         border:none ;
+         width:100px;
+    }
+    button a{
+      color: rgb(255, 255, 255);
+      font-size: larger;
+    }
+    #dollar{
+         color: rgb(124, 106, 0);
+    }
+
+
+
+
+
+    
+    
+   
+    .chal {
+      background: white;
+      
+       
+     
+     
+    }
+    .chal h1 {
+      font-size: 40px;
+      margin: 0;
+      color: rgb(12, 12, 12);
+      display: inline;
+    }
+   
+ .cord-adad{
+  box-shadow: 0px 2px 2px 1px #870a0a;
+ }
+
+
+
+       
+
+  /* footer */
+   footer {
+           background: linear-gradient(135deg, var(--dark-purple), var(--black));
+            padding: 50px 0 20px;
+            border-top: 3px solid var(--purple);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #8a2be2;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a1b3d;
+            color: #808080;
+            font-size: 14px;
+        }
+
+        .btn-light{
+            background-color: #4a148c;
+            color: #f8f9fa;
+        }
+        .btn-light:hover{
+            background-color: #8a2be2;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    
